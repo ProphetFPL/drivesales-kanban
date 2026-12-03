@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.21 0.02 260);
+  --muted: oklch(0.967 0.004 260);
+  --muted-foreground: oklch(0.52 0.02 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.02 260);
+  --border: oklch(0.92 0.006 260);
+  --input: oklch(0.88 0.008 260);
+  /* DriveSales blue (Trello-like) */
+  --primary: oklch(0.52 0.17 257);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.955 0.012 257);
+  --secondary-foreground: oklch(0.3 0.06 257);
+  --destructive: oklch(0.58 0.22 27);
+  --ring: oklch(0.6 0.15 257);
+  --sidebar: oklch(0.985 0.004 260);
+  --board: oklch(0.965 0.01 257);
+  --list: oklch(0.94 0.008 260);
+}
+
+.dark {
+  --background: oklch(0.18 0.015 260);
+  --foreground: oklch(0.96 0.005 260);
+  --muted: oklch(0.25 0.015 260);
+  --muted-foreground: oklch(0.7 0.015 260);
+  --popover: oklch(0.22 0.015 260);
+  --popover-foreground: oklch(0.96 0.005 260);
+  --border: oklch(0.3 0.015 260);
+  --input: oklch(0.34 0.015 260);
+  --primary: oklch(0.65 0.16 257);
+  --primary-foreground: oklch(0.15 0.02 260);
+  --secondary: oklch(0.27 0.03 257);
+  --secondary-foreground: oklch(0.92 0.02 257);
+  --destructive: oklch(0.65 0.2 25);
+  --ring: oklch(0.65 0.15 257);
+  --sidebar: oklch(0.2 0.015 260);
+  --board: oklch(0.2 0.02 257);
+  --list: oklch(0.24 0.015 260);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-board: var(--board);
+  --color-list: var(--list);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* Card description (Tiptap) */
+.prose-card {
+  @apply text-sm leading-relaxed;
+}
+.prose-card p {
+  @apply my-1.5;
+}
+.prose-card h2 {
+  @apply mt-3 mb-1 text-base font-semibold;
+}
+.prose-card h3 {
+  @apply mt-2 mb-1 text-sm font-semibold;
+}
+.prose-card ul {
+  @apply my-1.5 list-disc pl-5;
+}
+.prose-card ol {
+  @apply my-1.5 list-decimal pl-5;
+}
+.prose-card blockquote {
+  @apply my-2 border-l-2 pl-3 text-muted-foreground;
+}
+.prose-card code {
+  @apply rounded bg-muted px-1 py-0.5 font-mono text-[0.85em];
+}
+.prose-card a {
+  @apply text-primary underline underline-offset-2;
+}
+.prose-card .ProseMirror {
+  @apply min-h-24 outline-none;
+}
+.prose-card .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  @apply pointer-events-none float-left h-0 text-muted-foreground;
+}
+
+/* Thin horizontal scrollbar for the board */
+.board-scroll {
+  scrollbar-width: thin;
+}
